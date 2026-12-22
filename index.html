@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tune blocks">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#f4efe4">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-180.png">
+  <title>Tune blocks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="tunes" aria-label="Tunes"></header>
+    <section id="target" aria-label="The whole tune"></section>
+    <section id="work">
+      <div id="line" aria-label="Play line"></div>
+      <div id="tools">
+        <button id="play" class="tool big" aria-label="Play"></button>
+        <button id="undo" class="tool" aria-label="Undo">↩︎</button>
+        <button id="clear" class="tool" aria-label="Clear the line">🗑️</button>
+        <button id="bundle" class="tool" aria-label="Make the line into one block">🎁</button>
+      </div>
+    </section>
+    <section id="shelf" class="shelf" aria-label="Pieces"></section>
+    <section id="mine" class="shelf" aria-label="My blocks"></section>
+  </div>
+
+  <div id="maker" class="overlay" hidden>
+    <div class="mk-preview"></div>
+    <div class="mk-row">
+      <div class="mk-strip"></div>
+      <div class="mk-side">
+        <button class="len on" data-len="1" aria-label="Short notes"><span style="width:26px"></span></button>
+        <button class="len" data-len="2" aria-label="Long notes"><span style="width:58px"></span></button>
+        <button class="mk-undo tool" aria-label="Take the last note away">↩︎</button>
+        <button class="mk-play tool" aria-label="Play">▶</button>
+      </div>
+    </div>
+    <div class="ov-foot">
+      <button class="cancel" aria-label="Close">✕</button>
+      <button class="ok" aria-label="Keep this block">✓</button>
+    </div>
+  </div>
+
+  <div id="namer" class="overlay" hidden>
+    <div class="nm-preview"></div>
+    <div class="nm-pics"></div>
+    <input class="nm-name" type="text" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="name (a grown-up can type)">
+    <div class="ov-foot">
+      <button class="cancel" aria-label="Close">✕</button>
+      <button class="ok" aria-label="Keep this block">✓</button>
+    </div>
+  </div>
+
+  <div id="caret" hidden></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
